@@ -6,8 +6,7 @@ struct MetronomeApp: App {
     @State private var store = MetronomeStore()
 
     init() {
-        let store = store
-        DispatchQueue.main.async { MainActor.assumeIsolated { Snapshot.renderIfRequested(store) } }
+        DispatchQueue.main.async { MainActor.assumeIsolated { Snapshot.renderIfRequested() } }
     }
 
     var body: some Scene {

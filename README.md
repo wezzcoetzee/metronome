@@ -10,11 +10,14 @@
 </p>
 
 <p align="center">
-  <img src="screenshots/framed/mac/1-dial.png" width="49%" alt="Dial layout">
-  <img src="screenshots/framed/mac/2-numeric.png" width="49%" alt="Numeric layout">
-  <img src="screenshots/framed/mac/3-grid.png" width="49%" alt="Grid layout">
-  <img src="screenshots/framed/mac/4-ruler.png" width="49%" alt="Ruler layout">
-  <img src="screenshots/framed/mac/5-settings.png" width="49%" alt="Settings">
+  <img src="screenshots/raw/mac/dial.png" width="24%" align="top" alt="Dial layout during playback">
+  <img src="screenshots/raw/mac/numeric.png" width="24%" align="top" alt="Numeric layout during playback">
+  <img src="screenshots/raw/mac/grid.png" width="24%" align="top" alt="Grid layout during playback">
+  <img src="screenshots/raw/mac/ruler.png" width="24%" align="top" alt="Ruler layout during playback">
+</p>
+
+<p align="center">
+  <img src="screenshots/raw/mac/settings.png" width="640" alt="Settings window">
 </p>
 
 ## Features
@@ -90,15 +93,16 @@ Push a version tag such as `v1.0.0` to build the app and publish `Metronome.dmg`
 | Run core tests | `swift test` |
 | Regenerate `Resources/AppIcon.icns` | `swift scripts/make-icon.swift` |
 
-To render PNGs of all four layouts and Settings:
+To recapture the screenshots above (all four layouts during muted playback, plus Settings):
 
 ```sh
 swift build
-mkdir -p /tmp/metronome-snapshots
-METRONOME_SNAPSHOT=/tmp/metronome-snapshots .build/debug/Metronome
+METRONOME_SNAPSHOT=screenshots/raw/mac .build/debug/Metronome
 ```
 
-App Store images live in `screenshots/`: `raw/mac` holds those snapshots and `framed/mac` holds 2880×1800 marketing frames rendered from `screenshots/frame.html`.
+This draws the app's windows in-process with default settings, so it needs no Screen Recording permission and leaves your saved settings alone.
+
+`screenshots/framed/mac` holds 2880×1800 App Store frames based on `screenshots/frame.html`. They are made separately and do not update with the command above.
 
 ### Project layout
 
