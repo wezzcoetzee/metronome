@@ -84,7 +84,7 @@ Pull requests run `swift format lint --strict` and the tests through the [shared
 Push a version tag such as `v1.0.0` to build the app and publish `Metronome.dmg` in a GitHub release using the [shared macOS release workflow](https://github.com/wezzcoetzee/.github/blob/main/.github/workflows/macos-release.yml). The tag without its leading `v` supplies both bundle version fields. You can also run the macOS Release workflow manually against an existing tag.
 
 > [!NOTE]
-> The app uses ad hoc signing and is not notarized, so macOS Gatekeeper may block the first launch. Right-click the app and choose Open to allow it.
+> The app uses ad hoc signing and is not notarized, so macOS Gatekeeper blocks the first launch of a downloaded copy. See [Install](#install) to allow it.
 
 ## Development
 
