@@ -106,5 +106,7 @@ This draws the app's windows in-process with default settings, so it needs no Sc
 
 ### Project layout
 
+See [ARCHITECTURE.md](ARCHITECTURE.md) for how the parts fit together and the constraints to keep.
+
 - `Sources/MetronomeCore` holds models, `MetronomeStore` (the single place settings change and persist), `ClickEngine` (sample-accurate `AVAudioSourceNode` output), and `SoundSynth`.
 - `Sources/Metronome` holds the SwiftUI app. Every layout is a view over the same store.
